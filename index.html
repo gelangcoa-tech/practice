@@ -1,47 +1,184 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your first JavaScript program</title>
+    <title>Calculator with AI</title>
+    <style>
+        body {
+            background-color: #1e1e1e; /* Dark background */
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #fff;
+        }
 
-   
+        .container {
+            display: flex;
+            gap: 50px;
+            background-color: #2c2c2c; /* Container background */
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .left, .right {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        input, textarea {
+            background: #333;
+            color: #fff;
+            border: 2px solid #555;
+            border-radius: 12px;
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 16px;
+            width: 280px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #00bfff; /* Focus color */
+            box-shadow: 0 0 8px #00bfff;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            width: 280px;
+            margin: 10px 0;
+        }
+
+        button {
+            background: #00bfff;
+            border: none;
+            border-radius: 10px;
+            width: 60px;
+            height: 60px;
+            font-size: 22px;
+            cursor: pointer;
+            color: #fff;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #009acd;
+        }
+
+        #response {
+            width: 320px;
+            height: 180px;
+            resize: none;
+        }
+
+        #question {
+            width: 320px;
+            height: 100px;
+            resize: none;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #00bfff;
+        }
+    </style>
 </head>
-
 <body>
 
 <div class="container">
-    <h2>JavaScript Output</h2>
 
-    <script>
-        var a = "time";
-        var b = "Time";
-        document.write("<p>a == b? " + (a == b) + "</p>");
-    </script>
+    <!-- Calculator -->
+    <div class="left">
+        <h2>Calculator</h2>
+        <input type="number" id="num1" placeholder="Enter Number">
+        <input type="number" id="num2" placeholder="Enter Number">
 
-    <script>
-        var first = 10;
-        var second = 5;
-        calculate(first, second);
-        
-        function calculate(first, second) 
+        <div class="buttons">
+            <button onclick="calculate('+')">+</button>
+            <button onclick="calculate('-')">-</button>
+            <button onclick="calculate('*')">*</button>
+            <button onclick="calculate('/')">/</button>
+        </div>
 
-        {
-            var product = first * second;
-            var sum = first + second;
-            var difference = first - second;
-            var quotient = first / second;
+        <input type="text" id="answer" placeholder="Answer" readonly>
+    </div>
 
-            document.write("<p>The product of " + first + " and " + second + " is " + product + "</p>");
-            document.write("<p>The sum of " + first + " and " + second + " is " + sum + "</p>");
-            document.write("<p>The difference of " + first + " and " + second + " is " + difference + "</p>");
-            document.write("<p>The quotient of " + first + " and " + second + " is " + quotient + "</p>");
-        }
-
-      
-    </script>
+    <!-- AI -->
+    <div class="right">
+        <h2>AI Chat</h2>
+        <textarea id="response" placeholder="AI response..." readonly></textarea>
+        <textarea id="question"
+                  placeholder="Type your question..."
+                  oninput="autoAskAI()"></textarea>
+    </div>
 
 </div>
+
+<script>
+function calculate(operator) {
+    let num1 = parseFloat(document.getElementById("num1").value);
+    let num2 = parseFloat(document.getElementById("num2").value);
+    let result;
+
+    if (isNaN(num1) || isNaN(num2)) {
+        document.getElementById("answer").value = "Enter valid numbers!";
+        return;
+    }
+
+    switch(operator) {
+        case '+': result = num1 + num2; break;
+        case '-': result = num1 - num2; break;
+        case '*': result = num1 * num2; break;
+        case '/':
+            if (num2 === 0) {
+                document.getElementById("answer").value = "Cannot divide by zero!";
+                return;
+            }
+            result = num1 / num2;
+            break;
+    }
+
+    document.getElementById("answer").value = result;
+}
+
+let typingTimer;
+
+async function autoAskAI() {
+    clearTimeout(typingTimer);
+
+    typingTimer = setTimeout(async () => {
+        let question = document.getElementById("question").value;
+
+        if (question.trim() === "") {
+            document.getElementById("response").value = "";
+            return;
+        }
+
+        document.getElementById("response").value = "Thinking...";
+
+        try {
+            // ⚠️ Replace with your server backend URL
+            const response = await fetch("server.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ question: question })
+            });
+
+            const data = await response.json();
+            document.getElementById("response").value = data.reply;
+        } catch (err) {
+            document.getElementById("response").value = "Error: " + err.message;
+        }
+
+    }, 800);
+}
+</script>
 
 </body>
 </html>
