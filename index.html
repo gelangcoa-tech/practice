@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your first JavaScript program</title>
+
+   
+</head>
+
+<body>
+
+<div class="container">
+    <h2>JavaScript Output</h2>
+
+    <script>
+        var a = "time";
+        var b = "Time";
+        document.write("<p>a == b? " + (a == b) + "</p>");
+    </script>
+
+    <script>
+        var first = 10;
+        var second = 5;
+        calculate(first, second);
+        
+        function calculate(first, second) 
+
+        {
+            var product = first * second;
+            var sum = first + second;
+            var difference = first - second;
+            var quotient = first / second;
+
+            document.write("<p>The product of " + first + " and " + second + " is " + product + "</p>");
+            document.write("<p>The sum of " + first + " and " + second + " is " + sum + "</p>");
+            document.write("<p>The difference of " + first + " and " + second + " is " + difference + "</p>");
+            document.write("<p>The quotient of " + first + " and " + second + " is " + quotient + "</p>");
+        }
+
+      
+    </script>
+
+</div>
+
+</body>
+</html>
